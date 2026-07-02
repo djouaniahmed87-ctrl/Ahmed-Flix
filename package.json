@@ -1,0 +1,13 @@
+{
+  "name": "ahmed-flix",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ahmed Flex - Movies & Series website for 2025",
+  "scripts": {
+    "test": "jest --verbose"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  }
+}

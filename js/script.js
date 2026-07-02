@@ -1,34 +1,65 @@
 // script.js
 
-document.addEventListener("DOMContentLoaded", function() {
-  // ======= البحث المباشر عن الأفلام =======
-  const searchInput = document.querySelector("nav.top-nav input[type='text']");
-  const movieCards = document.querySelectorAll(".movie-card");
+/**
+ * Check whether a movie card matches a search query.
+ * Returns true if the card's title or description contains the query.
+ */
+function matchesSearch(title, description, query) {
+  const q = query.toLowerCase();
+  return title.toLowerCase().includes(q) || description.toLowerCase().includes(q);
+}
+
+/**
+ * Filter movie cards based on a search query.
+ * Shows cards whose title or description matches; hides the rest.
+ */
+function filterMovieCards(movieCards, query) {
+  movieCards.forEach(function (card) {
+    var titleEl = card.querySelector(".movie-overlay h3");
+    var descEl = card.querySelector(".movie-overlay p");
+    if (!titleEl || !descEl) return;
+    var title = titleEl.textContent;
+    var desc = descEl.textContent;
+    if (matchesSearch(title, desc, query)) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+
+/**
+ * Apply overlay hover effect to a card.
+ * Sets the overlay background on mouseenter/mouseleave.
+ */
+function applyOverlayHover(card) {
+  var overlay = card.querySelector(".movie-overlay");
+  if (!overlay) return;
+  card.addEventListener("mouseenter", function () {
+    overlay.style.background = "rgba(0,0,0,0.75)";
+  });
+  card.addEventListener("mouseleave", function () {
+    overlay.style.background = "rgba(0,0,0,0.6)";
+  });
+}
+
+// Initialise on DOM ready
+document.addEventListener("DOMContentLoaded", function () {
+  var searchInput = document.querySelector("nav.top-nav input[type='text']");
+  var movieCards = document.querySelectorAll(".movie-card");
 
   if (searchInput) {
-    searchInput.addEventListener("input", function() {
-      const query = this.value.toLowerCase();
-
-      movieCards.forEach(card => {
-        const title = card.querySelector(".movie-overlay h3").textContent.toLowerCase();
-        const desc = card.querySelector(".movie-overlay p").textContent.toLowerCase();
-        if (title.includes(query) || desc.includes(query)) {
-          card.style.display = "block";
-        } else {
-          card.style.display = "none";
-        }
-      });
+    searchInput.addEventListener("input", function () {
+      filterMovieCards(movieCards, this.value);
     });
   }
 
-  // ======= تأثير overlay عند المرور (اختياري إذا لم يكن CSS يكفي) =======
-  movieCards.forEach(card => {
-    const overlay = card.querySelector(".movie-overlay");
-    card.addEventListener("mouseenter", () => {
-      overlay.style.background = "rgba(0,0,0,0.75)";
-    });
-    card.addEventListener("mouseleave", () => {
-      overlay.style.background = "rgba(0,0,0,0.6)";
-    });
+  movieCards.forEach(function (card) {
+    applyOverlayHover(card);
   });
 });
+
+// Export for testing (Node/CommonJS)
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { matchesSearch, filterMovieCards, applyOverlayHover };
+}
