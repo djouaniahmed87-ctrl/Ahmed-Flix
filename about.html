@@ -5,134 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About - Ahmed Flex</title>
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    /* البانر كخلفية للشعار والعنوان */
-    header {
-      background: url('cinema-2025-banner (1).jpg') no-repeat center center;
-      background-size: cover;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 15px 20px;
-    }
-
-    header img {
-      height: 50px;
-    }
-
-    header h1 {
-      color: #fff;
-      font-size: 1.8em;
-    }
-
-    nav {
-      background: rgba(0,0,0,0.85);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 20px;
-      flex-wrap: wrap;
-    }
-
-    nav .nav-links a {
-      color: #fff;
-      margin: 0 10px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    nav .search-bar input {
-      padding: 6px 8px;
-      border-radius: 5px;
-      border: none;
-    }
-
-    nav .search-bar button {
-      padding: 6px 10px;
-      margin-left: 5px;
-      border: none;
-      border-radius: 5px;
-      background: #e50914;
-      color: #fff;
-      cursor: pointer;
-    }
-
-    .banner {
-      background: rgba(0,0,0,0.5);
-      text-align: center;
-      padding: 60px 15px;
-      color: #fff;
-      font-size: 2em;
-      font-weight: bold;
-    }
-
-    .content-container {
-      max-width: 900px;
-      margin: 30px auto;
-      padding: 0 15px;
-      color: #fff;
-    }
-
-    .content-container h2 {
-      color: #e50914;
-      margin-top: 25px;
-      margin-bottom: 10px;
-    }
-
-    .content-container p a {
-      color: #e50914;
-      text-decoration: none;
-    }
-
-    footer {
-      text-align: center;
-      padding: 15px;
-      background: #111;
-      color: #888;
-      margin-top: 30px;
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      nav {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      nav .nav-links {
-        margin-bottom: 10px;
-      }
-    }
-  </style>
 </head>
 <body>
 
-<!-- الشعار والبانر -->
-<header>
-  <img src="movies-2025-logo (2).png" alt="شعار الموقع">
-  <h1>Ahmed Flex</h1>
-</header>
+<header id="site-header" class="about-header"></header>
 
-<!-- شريط التنقل + البحث -->
-<nav>
-  <div class="nav-links">
-    <a href="index.html">الرئيسية</a>
-    <a href="movies.html">الأفلام</a>
-    <a href="series.html">المسلسلات</a>
-    <a href="about.html">About</a>
-  </div>
-  <div class="search-bar">
-    <input type="text" placeholder="ابحث...">
-    <button>بحث</button>
-  </div>
-</nav>
+<nav id="site-nav"></nav>
 
-<!-- بانر نصي -->
 <div class="banner">
   عن Ahmed Flex
 </div>
 
-<!-- محتوى About -->
 <div class="content-container">
   <h2>من نحن</h2>
   <p>
@@ -155,9 +38,9 @@
   </p>
 </div>
 
-<footer>
-  جميع الحقوق محفوظة © 2025 Ahmed Flex
-</footer>
+<footer id="site-footer"></footer>
 
+<script src="js/components.js"></script>
+<script src="js/script.js"></script>
 </body>
 </html>

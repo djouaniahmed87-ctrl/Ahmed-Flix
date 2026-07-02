@@ -1,33 +1,30 @@
-// script.js
+// script.js - page-specific initialization
 
 document.addEventListener("DOMContentLoaded", function() {
-  // ======= البحث المباشر عن الأفلام =======
-  const searchInput = document.querySelector("nav.top-nav input[type='text']");
-  const movieCards = document.querySelectorAll(".movie-card");
+  var searchInput = document.getElementById("search-input");
+  var movieCards = document.querySelectorAll(".movie-card, .movie-detail");
 
-  if (searchInput) {
+  if (searchInput && movieCards.length) {
     searchInput.addEventListener("input", function() {
-      const query = this.value.toLowerCase();
-
-      movieCards.forEach(card => {
-        const title = card.querySelector(".movie-overlay h3").textContent.toLowerCase();
-        const desc = card.querySelector(".movie-overlay p").textContent.toLowerCase();
-        if (title.includes(query) || desc.includes(query)) {
-          card.style.display = "block";
-        } else {
-          card.style.display = "none";
-        }
+      var query = this.value.toLowerCase();
+      movieCards.forEach(function(card) {
+        var titleEl = card.querySelector(".overlay h3");
+        var descEl = card.querySelector(".overlay p");
+        var title = titleEl ? titleEl.textContent.toLowerCase() : "";
+        var desc = descEl ? descEl.textContent.toLowerCase() : "";
+        card.style.display = (title.includes(query) || desc.includes(query)) ? "" : "none";
       });
     });
   }
 
-  // ======= تأثير overlay عند المرور (اختياري إذا لم يكن CSS يكفي) =======
-  movieCards.forEach(card => {
-    const overlay = card.querySelector(".movie-overlay");
-    card.addEventListener("mouseenter", () => {
+  var cards = document.querySelectorAll(".movie-card");
+  cards.forEach(function(card) {
+    var overlay = card.querySelector(".overlay");
+    if (!overlay) return;
+    card.addEventListener("mouseenter", function() {
       overlay.style.background = "rgba(0,0,0,0.75)";
     });
-    card.addEventListener("mouseleave", () => {
+    card.addEventListener("mouseleave", function() {
       overlay.style.background = "rgba(0,0,0,0.6)";
     });
   });
