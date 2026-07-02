@@ -1,6 +1,6 @@
-/* style.css - كامل تنسيق الموقع */
+/* style.css - shared styles for the entire site */
 
-/* القاعدة العامة */
+/* Reset */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -14,7 +14,7 @@ body {
   line-height: 1.6;
 }
 
-/* شريط التنقل */
+/* ===== Header ===== */
 header {
   display: flex;
   justify-content: space-between;
@@ -27,24 +27,36 @@ header img {
   height: 50px;
 }
 
+header .site-name {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #e50914;
+}
+
 header h1 {
   color: #e50914;
   font-size: 1.8em;
 }
 
-/* قائمة الصفحات */
+/* ===== Nav ===== */
 nav {
   background-color: rgba(26,26,26,0.95);
   padding: 10px 30px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+}
+
+nav .nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
 }
 
 nav .nav-links a {
   color: #fff;
   text-decoration: none;
-  margin-left: 20px;
   font-weight: bold;
   transition: 0.3s;
 }
@@ -53,7 +65,13 @@ nav .nav-links a:hover {
   color: #e50914;
 }
 
-/* شريط البحث */
+/* ===== Search bar ===== */
+nav .search-bar {
+  display: flex;
+  align-items: center;
+}
+
+nav .search-bar input,
 nav input[type="text"] {
   padding: 8px 10px;
   border-radius: 5px;
@@ -61,6 +79,7 @@ nav input[type="text"] {
   width: 200px;
 }
 
+nav .search-bar button,
 nav button {
   padding: 8px 12px;
   background: #e50914;
@@ -71,7 +90,7 @@ nav button {
   cursor: pointer;
 }
 
-/* البانر */
+/* ===== Banner ===== */
 .banner {
   background-image: url('../cinema-2025-banner (1).jpg');
   background-size: cover;
@@ -81,6 +100,9 @@ nav button {
   align-items: center;
   justify-content: center;
   text-align: center;
+  color: #fff;
+  font-size: 2em;
+  font-weight: bold;
 }
 
 .banner h2 {
@@ -90,17 +112,41 @@ nav button {
   font-size: 1.5em;
 }
 
-/* الحاوية الرئيسية للأفلام */
+/* ===== Shared button ===== */
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  background: #e50914;
+  color: #fff;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9em;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #b4060e;
+}
+
+.btn-secondary {
+  background: #444;
+}
+
+.btn-secondary:hover {
+  background: #666;
+}
+
+/* ===== Home page movie cards (grid of posters) ===== */
 .movies-container {
   max-width: 1200px;
   margin: 20px auto;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 20px;
   padding: 0 15px;
 }
 
-/* بطاقة الفيلم */
 .movie-card {
   position: relative;
   background-color: #111;
@@ -111,47 +157,143 @@ nav button {
 .movie-card img {
   width: 100%;
   display: block;
-  border-radius: 10px;
 }
 
-.movie-info {
+.overlay {
   position: absolute;
   bottom: 0;
   left: 0;
   width: 100%;
   background: rgba(0,0,0,0.6);
-  padding: 15px;
+  padding: 10px;
+  box-sizing: border-box;
 }
 
-.movie-info h3 {
+.overlay h3 {
+  margin: 0 0 5px 0;
+  font-size: 1.1em;
   color: #e50914;
-  margin-bottom: 10px;
 }
 
-.movie-info p {
-  color: #ccc;
+.overlay p {
+  margin: 0 0 5px 0;
   font-size: 0.9em;
+  color: #ccc;
+}
+
+.overlay .btn {
+  margin-top: 5px;
+}
+
+/* ===== Movies page detail cards ===== */
+.movies-detail-container {
+  max-width: 1200px;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+  gap: 20px;
+  padding: 0 15px;
+}
+
+.movie-detail {
+  display: flex;
+  flex-wrap: wrap;
+  background: #111;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.movie-detail .movie-image {
+  flex: 1;
+  min-width: 250px;
+  position: relative;
+}
+
+.movie-detail .movie-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.movie-detail .movie-trailer {
+  flex: 1;
+  min-width: 250px;
+  padding: 10px;
+}
+
+.movie-detail .movie-trailer iframe {
+  width: 100%;
+  border: none;
+}
+
+.movie-detail .movie-actions {
+  margin-top: 10px;
+}
+
+.movie-detail .movie-actions .btn {
+  margin-right: 10px;
+}
+
+/* ===== Series page ===== */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+.series {
+  margin-bottom: 40px;
+  border-bottom: 1px solid #333;
+  padding-bottom: 20px;
+}
+
+.series img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.series h2 {
+  color: #e50914;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.series p {
+  line-height: 1.6;
+  text-align: center;
+  color: #ccc;
+}
+
+.series .btn {
+  display: inline-block;
+  margin: 10px 8px;
+}
+
+/* ===== About page ===== */
+.about-header {
+  background: url('../cinema-2025-banner (1).jpg') no-repeat center center;
+  background-size: cover;
+}
+
+.content-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 15px;
+  color: #fff;
+}
+
+.content-container h2 {
+  color: #e50914;
+  margin-top: 25px;
   margin-bottom: 10px;
 }
 
-/* الأزرار */
-.movie-info .btn {
-  display: inline-block;
-  padding: 8px 14px;
-  background: #e50914;
-  color: #fff;
-  border-radius: 5px;
+.content-container p a {
+  color: #e50914;
   text-decoration: none;
-  font-weight: bold;
-  margin-right: 5px;
-  transition: 0.3s;
 }
 
-.movie-info .btn:hover {
-  background: #b4060e;
-}
-
-/* الفوتر */
+/* ===== Footer ===== */
 footer {
   text-align: center;
   padding: 15px;
@@ -160,21 +302,33 @@ footer {
   margin-top: 30px;
 }
 
-/* تجاوب مع الشاشات الصغيرة */
+/* ===== Responsive ===== */
 @media (max-width: 768px) {
   nav {
     flex-direction: column;
     align-items: flex-start;
   }
-  nav input[type="text"] {
+
+  nav .nav-links {
+    margin-bottom: 10px;
+  }
+
+  nav input[type="text"],
+  nav .search-bar input {
     width: 100%;
     margin-bottom: 10px;
   }
+
   .banner h2 {
     font-size: 1.2em;
   }
-  .movie-info p {
+
+  .overlay p {
     font-size: 0.85em;
+  }
+
+  .movies-detail-container {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -182,8 +336,8 @@ footer {
   header h1 {
     font-size: 1.5em;
   }
+
   nav .nav-links a {
-    margin-left: 10px;
     font-size: 0.9em;
   }
 }
